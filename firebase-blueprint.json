@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile, verified phone number, language preference, and saved service address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "HI"] },
+        "savedAddress": { "type": "string" },
+        "savedLat": { "type": "number" },
+        "savedLng": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "phone", "phoneVerified", "preferredLanguage", "savedAddress", "savedLat", "savedLng", "createdAt", "updatedAt"]
+    },
+    "Technician": {
+      "title": "Technician",
+      "description": "Appliance repair technician profile with specialties, earnings, live coordinates, and availability.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "badgeCode": { "type": "string" },
+        "specialties": { "type": "array" },
+        "rating": { "type": "number" },
+        "completedJobs": { "type": "integer" },
+        "totalEarnings": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "city": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerId", "name", "badgeCode", "specialties", "rating", "completedJobs", "totalEarnings", "active", "currentLat", "currentLng", "city", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Home appliance repair service booking with 9 AM-6 PM slot, pricing breakdown (269 visit + 369 service + parts/extra work), 90-day warranty, live tracking coordinates, payment status, and rating.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "customerLandmark": { "type": "string" },
+        "customerLat": { "type": "number" },
+        "customerLng": { "type": "number" },
+        "applianceType": { "type": "string", "enum": ["WASHING_MACHINE", "MICROWAVE", "DISHWASHER", "HOB", "CHIMNEY", "GEYSER", "FRIDGE", "AC"] },
+        "issueDescription": { "type": "string" },
+        "scheduledDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "status": { "type": "string", "enum": ["BOOKED", "ASSIGNED", "ON_THE_WAY", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+        "visitCharge": { "type": "integer" },
+        "serviceCharge": { "type": "integer" },
+        "partsCharge": { "type": "integer" },
+        "extraWorkCharge": { "type": "integer" },
+        "partsNotes": { "type": "string" },
+        "totalAmount": { "type": "integer" },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PARTIAL", "PAID"] },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CARD", "NETBANKING", "PAY_ON_VISIT"] },
+        "paymentRef": { "type": "string" },
+        "warrantyDays": { "type": "integer" },
+        "technicianOwnerId": { "type": "string" },
+        "assignedTechName": { "type": "string" },
+        "assignedTechPhone": { "type": "string" },
+        "techLat": { "type": "number" },
+        "techLng": { "type": "number" },
+        "rating": { "type": "integer" },
+        "reviewText": { "type": "string" },
+        "reviewTags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "completedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on completion" }
+      },
+      "required": [
+        "customerId", "customerName", "customerPhone", "customerAddress", "customerLandmark",
+        "customerLat", "customerLng", "applianceType", "issueDescription", "scheduledDate",
+        "timeSlot", "status", "visitCharge", "serviceCharge", "partsCharge", "extraWorkCharge",
+        "partsNotes", "totalAmount", "paymentStatus", "paymentMethod", "paymentRef", "warrantyDays",
+        "technicianOwnerId", "assignedTechName", "assignedTechPhone", "techLat", "techLng",
+        "rating", "reviewText", "reviewTags", "createdAt", "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Bilingual Hindi and English push notification record for booking updates, payments, and admin alerts.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyHi": { "type": "string" },
+        "category": { "type": "string", "enum": ["BOOKING_UPDATE", "PAYMENT", "PROMO", "TECH_ALERT"] },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["recipientId", "senderId", "bookingId", "titleEn", "titleHi", "bodyEn", "bodyHi", "category", "readFlag", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated per authenticated UID"
+    },
+    "/technicians/{techId}": {
+      "schema": { "$ref": "#/entities/Technician" },
+      "description": "Managed appliance repair technicians"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Appliance repair service bookings"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Bilingual notifications per recipient"
+    }
+  }
+}

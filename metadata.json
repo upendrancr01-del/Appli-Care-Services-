@@ -1,0 +1,8 @@
+{
+  "name": "Remix FixMitra",
+  "description": "Bilingual Hindi and English home appliance repair booking app with live technician tracking, checkout, technician job dashboard, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
